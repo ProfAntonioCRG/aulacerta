@@ -1,0 +1,46 @@
+name: AulaCerta — Verificar aplicação
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: aulacerta_ci
+          POSTGRES_PASSWORD: temporary_ci_only
+          POSTGRES_DB: aulacerta_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U aulacerta_ci"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      # Banco descartável do CI, não usa credenciais de produção.
+      DATABASE_URL: postgresql://aulacerta_ci:temporary_ci_only@localhost:5432/aulacerta_ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Instalar dependências
+        run: npm ci
+      - name: Preparar banco temporário
+        run: npx drizzle-kit push
+      - name: Gerar tipos de rotas
+        run: npx next typegen
+      - name: Verificar TypeScript
+        run: npm exec tsc -- --noEmit --pretty false
+      - name: Compilar produção
+        run: npm run build
