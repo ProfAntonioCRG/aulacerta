@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <p align="center"><img src="public/brand/aulacerta-logo.svg" width="380" alt="AulaCerta" /></p>
 
 # AulaCerta
@@ -79,3 +80,7 @@ Nunca publique `.env`, senhas, chaves de API, dumps do PostgreSQL, PDFs com dado
 **Professor Antonio Carlos — Araucária-PR.** Consulte [CREDITS.md](CREDITS.md).
 
 Não foi atribuída automaticamente uma licença de código aberto. Defina os termos de distribuição antes de abrir o repositório ao público.
+=======
+# aulacerta
+AulaCerta — Horários escolares. Créditos: Professor Antonio Carlos — Araucária-PR.
+>>>>>>> d1ab1845f41918ffffec1461786fc77d64071c91
